@@ -322,7 +322,7 @@ class TexLexer(RegexLexer):
             (r'[^\\$%&_^{}]+', Text),
         ],
         'math': [
-            (r'\\([a-zA-Z]+|\S?)', Name.Variable),
+            (r'\\([a-zA-Z@]+|\S?)', Name.Variable),
             include('general'),
             (r'[0-9]+', Number),
             (r'[-=!+*/()\[\]]', Operator),
