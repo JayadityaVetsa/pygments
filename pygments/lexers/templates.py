@@ -402,8 +402,11 @@ class DjangoLexer(RegexLexer):
             (r'(?<!\\):?"(\\\\|\\[^\\]|[^"\\])*"', String.Double),
             (r"(?<!\\):?'(\\\\|\\[^\\]|[^'\\])*'", String.Single),
             (r'[{}()\[\]+\-*/%,:~]|[><=]=?|!=', Operator),
-            # Jinja allows single underscores between digits
-            (r"0[xX][0-9a-fA-F]+(?:_[0-9a-fA-F]+)*[Ll]?|"
+            # Jinja's integer_re (src/jinja2/lexer.py) allows a single
+            # underscore after a base prefix and between digits.
+            (r"0[bB]_?[01]+(?:_[01]+)*|"
+             r"0[oO]_?[0-7]+(?:_[0-7]+)*|"
+             r"0[xX]_?[0-9a-fA-F]+(?:_[0-9a-fA-F]+)*[Ll]?|"
              r"[0-9]+(?:_[0-9]+)*(?:\.(?:[0-9]+(?:_[0-9]+)*)?)?"
              r"(?:[eE][+-]?[0-9]+(?:_[0-9]+)*)?[flFLdD]?", Number),
         ],

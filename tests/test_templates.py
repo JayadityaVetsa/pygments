@@ -1,9 +1,9 @@
 import pytest
 
-from pygments.lexers.templates import JavascriptDjangoLexer, LassoCssLexer, \
+from pygments.lexers.templates import DjangoLexer, JavascriptDjangoLexer, LassoCssLexer, \
     MasonLexer, SmartyLexer, SqlJinjaLexer, VelocityLexer
 
-from pygments.token import Comment
+from pygments.token import Comment, Number
 
 
 @pytest.fixture(scope="module")
@@ -25,6 +25,12 @@ def lexerSqlJinja():
 @pytest.fixture(scope='module')
 def lexerSmarty():
     yield SmartyLexer()
+
+@pytest.mark.parametrize('literal', ['0b1010', '0o755', '0B1_0', '0O_7_5', '0x_FF'])
+def test_jinja_prefixed_integer(literal):
+    tokens = DjangoLexer().get_tokens('{{ ' + literal + ' }}')
+    assert (Number, literal) in tokens
+
 
 def test_do_not_mistake_JSDoc_for_django_comment(lexer):
     """
